@@ -1480,7 +1480,8 @@ const trackerHomeworkFiles = {
     "19-20/1": "19-20.html",
     "19-20/2": "19-20-2-kisim.html",
     "21-22": "21-22.html",
-    "23-24": "23-24.html",
+    "23-24/1": "23-24.html",
+    "23-24/2": "23-24-2-kisim.html",
     "25-26": "25-26.html",
     "27-28": "27-28.html",
     "29-30/yazma": "29-30-yazma.html",
@@ -1887,11 +1888,16 @@ function normalizeTrackerAssignments(level,assignments){
   if(level === 'A2.1'){
     const result=assignments.filter(item=>{
       const d=parseTrackerHomeworkTitle(item.title);
-      return !(d?.lessonKey==='19-20'&&!d.part&&!d.type);
+      return !(['19-20','23-24'].includes(d?.lessonKey)&&!d.part&&!d.type);
     });
     for(const part of ['1','2']){
       if(!result.some(item=>{const d=parseTrackerHomeworkTitle(item.title);return d?.lessonKey==='19-20'&&d.part===part&&!d.type;})){
         result.push({title:'H5 – 19-20.Ders ('+part+'. KISIM)',value:'',status:'missing'});
+      }
+    }
+    for(const part of ['1','2']){
+      if(!result.some(item=>{const d=parseTrackerHomeworkTitle(item.title);return d?.lessonKey==='23-24'&&d.part===part&&!d.type;})){
+        result.push({title:'H6 – 23-24.Ders ('+part+'. KISIM)',value:'',status:'missing'});
       }
     }
     if(!result.some(item=>{const d=parseTrackerHomeworkTitle(item.title);return d?.lessonKey==='19-20'&&(d.type==='yazma'||d.part==='3');})){
