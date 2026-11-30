@@ -1124,7 +1124,7 @@ button{
 
       <div class="topic-content">
         <div class="inner">
-          <div class="section-box">
+          <div class="section-box" id="gerundio-irregulares">
             <h3>🧠 Düzensiz Gerundio Örnekleri</h3>
 
             <div class="usage-grid">
@@ -1561,6 +1561,6 @@ button{
   </div>
 </section>
 <script>function toggleTopic(btn){btn.closest(".topic").classList.toggle("open");}</script>
-<script src="seviye-menu.js?v=20261115-3"></script></body></html>
+<script src="seviye-menu.js?v=20261115-3"></script><script>(()=>{const id="gerundio-irregulares";function openTarget(){if(location.hash!=='#'+id)return;const target=document.getElementById(id);if(!target)return;const menu=document.getElementById('sw-open-topics');if(menu)menu.click();target.closest('.topic')?.classList.add('open');requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'})));}window.addEventListener('hashchange',openTarget);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openTarget,{once:true});else openTarget();})();</script></body></html>
 
 
