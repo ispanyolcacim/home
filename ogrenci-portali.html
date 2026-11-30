@@ -1908,12 +1908,26 @@ function normalizeTrackerAssignments(level,assignments){
       const d = parseTrackerHomeworkTitle(item.title);
       return d?.lessonKey === '9-10' && !d.type && (!d.part || d.part === '1' || d.part === '2');
     });
-    if(!lessonTasks.length) return assignments;
+    // H6 has two independent homework columns for each lesson pair.
+    // Never copy a legacy combined score into either part.
+    const splitLessons=['21-22','23-24'];
+    const normalized=assignments.filter(item=>{
+      const d=parseTrackerHomeworkTitle(item.title);
+      return !(splitLessons.includes(d?.lessonKey)&&!d.part&&!d.type);
+    });
+    for(const lesson of splitLessons){
+      for(const part of ['1','2']){
+        if(!normalized.some(item=>{const d=parseTrackerHomeworkTitle(item.title);return d?.lessonKey===lesson&&d.part===part&&!d.type;})){
+          normalized.push({title:'H6 – '+lesson+'.Ders ('+part+'. KISIM)',value:'',status:'missing'});
+        }
+      }
+    }
+    if(!lessonTasks.length) return normalized;
     const preferred = lessonTasks.find(item => parseTrackerHomeworkTitle(item.title).part === '1')
       || lessonTasks.find(item => !parseTrackerHomeworkTitle(item.title).part)
       || {title:'H3 – 9-10.Ders (1. KISIM)',value:'',status:'missing'};
     let placed = false;
-    return assignments.flatMap(item => {
+    return normalized.flatMap(item => {
       if(!lessonTasks.includes(item)) return [item];
       if(placed) return [];
       placed = true;
