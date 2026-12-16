@@ -1228,8 +1228,6 @@ a.tracker-homework-link:hover{text-decoration:underline}
         <div class="tracker-overview-legend" aria-label="Ödev durumları">
           <span><span class="tracker-overview-icon completed" aria-hidden="true">✓</span>Tamamlandı</span>
           <span><span class="tracker-overview-icon missing" aria-hidden="true">✕</span>Eksik</span>
-          <span><span class="tracker-overview-icon pending" aria-hidden="true">⏳</span>Değerlendirmede</span>
-          <span><span class="tracker-overview-icon none" aria-hidden="true">–</span>Ödev görünmüyor</span>
         </div>
       </section>
 
@@ -2692,11 +2690,12 @@ function renderTrackerOverview(){
     const title=document.createElement('span');title.className='tracker-overview-lesson';title.textContent=lesson+'. Ders';
     const icons=document.createElement('span');icons.className='tracker-overview-icons';
     for(const task of tasks){
+      if(task.status==='pending')continue;
       const icon=document.createElement('span');icon.className='tracker-overview-icon '+task.status;icon.textContent=states[task.status].icon;
       icon.title=task.label+' — '+states[task.status].label;icon.setAttribute('aria-hidden','true');icons.appendChild(icon);
     }
-    if(!tasks.length){const icon=document.createElement('span');icon.className='tracker-overview-icon none';icon.textContent='–';icon.setAttribute('aria-hidden','true');icons.appendChild(icon);}
-    const description=lesson+'. Ders: '+(tasks.length?tasks.map(task=>task.label+' — '+states[task.status].label).join(', '):'Ödev görünmüyor');
+    const visibleTasks=tasks.filter(task=>task.status!=='pending');
+    const description=lesson+'. Ders'+(visibleTasks.length?': '+visibleTasks.map(task=>task.label+' — '+states[task.status].label).join(', '):'');
     button.title=description;button.setAttribute('aria-label',description+(button.disabled?'':'. Ders alanına git'));
     button.append(title,icons);fragment.appendChild(button);
   }
