@@ -777,6 +777,29 @@ button{
 .tracker-stat span{font-size:12px;font-weight:900;color:var(--muted)}
 .tracker-stat.average{background:linear-gradient(145deg,var(--pink-soft),var(--purple-soft));border:1px solid rgba(173,147,247,.24)}
 .tracker-stat.average strong{color:#7a56c7}
+
+/* Compact lesson-by-lesson overview; uses the same assignments as the detail cards. */
+.tracker-lesson-overview{margin-top:12px;padding:15px 18px;background:#fff;border:1px solid rgba(32,48,74,.07);border-radius:22px;box-shadow:var(--shadow)}
+.tracker-overview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tracker-overview-head h3{font-size:15px;margin:0;line-height:1.25}
+.tracker-overview-count{font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
+.tracker-overview-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.tracker-overview-tile{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:48px;padding:5px 3px;border:1px solid #ece9f1;border-radius:9px;background:#faf9fc;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.tracker-overview-tile:hover{background:#f0ebf8;border-color:#c7b6e0}
+.tracker-overview-tile:focus-visible{outline:2px solid #7a56c7;outline-offset:2px}
+.tracker-overview-tile:disabled{cursor:default;opacity:.7}
+.tracker-overview-lesson{font-size:12px;font-weight:900;line-height:1.15}
+.tracker-overview-icons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;min-height:13px}
+.tracker-overview-icon{font-size:12px;line-height:1}
+.tracker-overview-icon.completed{color:#2f9268}
+.tracker-overview-icon.missing{color:#c95060}
+.tracker-overview-icon.pending{color:#a87928}
+.tracker-overview-icon.none{color:#a7a3af}
+.tracker-overview-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 14px;margin-top:9px;font-size:10px;font-weight:700;color:var(--muted)}
+.tracker-overview-legend span{display:inline-flex;align-items:center;gap:4px}
+.tracker-lesson-card{scroll-margin-top:92px}
+@media(max-width:650px){.tracker-overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tracker-lesson-overview{padding:12px 10px;border-radius:16px}.tracker-overview-head h3{font-size:14px}.tracker-overview-tile{min-height:43px}.tracker-overview-legend{gap:5px 9px}}
+
 .tracker-filters{
   display:flex;
   flex-wrap:wrap;
@@ -1198,6 +1221,18 @@ a.tracker-homework-link:hover{text-decoration:underline}
         </div>
       </div>
 
+
+      <section class="tracker-lesson-overview" aria-labelledby="trackerOverviewTitle">
+        <div class="tracker-overview-head"><h3 id="trackerOverviewTitle">Ders Bazlı Ödev Takibin</h3><span id="trackerOverviewCount" class="tracker-overview-count"></span></div>
+        <div id="trackerOverviewGrid" class="tracker-overview-grid"></div>
+        <div class="tracker-overview-legend" aria-label="Ödev durumları">
+          <span><span class="tracker-overview-icon completed" aria-hidden="true">✓</span>Tamamlandı</span>
+          <span><span class="tracker-overview-icon missing" aria-hidden="true">✕</span>Eksik</span>
+          <span><span class="tracker-overview-icon pending" aria-hidden="true">⏳</span>Değerlendirmede</span>
+          <span><span class="tracker-overview-icon none" aria-hidden="true">–</span>Ödev görünmüyor</span>
+        </div>
+      </section>
+
       <section id="trackerResources" class="tracker-resources" aria-labelledby="trackerResourcesTitle" hidden>
         <div class="tracker-section-heading"><span class="tracker-section-number" aria-hidden="true">1</span><h3 id="trackerResourcesTitle">📚 Konu ve tekrar alanın + Haftalık Çalışma Dosyaların</h3></div>
         <p class="tracker-resources-intro">Kendi seviyeni ve önceki seviyeleri tekrar et. Konulara ve haftalık çalışma dosyalarına ulaşmak için bir kutuya tıkla.</p>
@@ -1369,6 +1404,8 @@ function resetTrackerResults(){
   trackerVerificationRevision++;
   document.getElementById('trackerResults').classList.remove('show');
   clearTrackerResources();
+  document.getElementById('trackerOverviewGrid').replaceChildren();
+  document.getElementById('trackerOverviewCount').textContent='';
   portalResource = null;resourceReady = false;
   document.getElementById('resourceFrame').removeAttribute('src');
   updatePortalBreadcrumbs('tracker');
@@ -2028,6 +2065,7 @@ function renderTrackerResults(data){
   if(allBtn) allBtn.classList.add('active');
   renderTrackerResources(trackerHomeworkLevel);
   renderTrackerTasks('all');
+  renderTrackerOverview();
 
   const results = document.getElementById('trackerResults');
   results.classList.add('show');
@@ -2615,15 +2653,74 @@ function renderTrackerLessonCard(level,lesson,week,rows,extras='',fallbackTitle=
   </article>`;
 }
 
-function renderTrackerTasks(filter){
-  const list=document.getElementById('trackerTaskList');
-  const level=trackerHomeworkLevel;
-  const preparations=trackerQuizletPreparations[level]||{};
+
+function trackerDisplayAssignments(level){
   const assignments=trackerAssignments.map(item=>({item,details:trackerHomeworkDetails(level,item.title)}));
   if((level==='A2.1'||level==='A2.2'||level==='B1.1')&&!assignments.some(x=>x.details?.lessonKey==='17-18')){
     const item={title:'H5 – 17-18.Ders',status:'missing',value:''};
     assignments.push({item,details:trackerHomeworkDetails(level,item.title)});
   }
+  return assignments;
+}
+
+function renderTrackerOverview(){
+  const level=trackerHomeworkLevel;
+  const groups=new Map();
+  const cards=new Set(Array.from(document.querySelectorAll('#trackerTaskList .tracker-lesson-card')).map(card=>card.dataset.lesson));
+  const states={completed:{icon:'✓',label:'Tamamlandı'},missing:{icon:'✕',label:'Eksik'},pending:{icon:'⏳',label:'Değerlendirmede'}};
+  for(const {item,details} of trackerDisplayAssignments(level)){
+    if(!details)continue;
+    const lesson=details.lessonKey.replace('-','+');
+    const file=trackerHomeworkFile(level,details);
+    const part=trackerHomeworkPart(level,details,file);
+    const type={dictado:'Dikte',dinleme:'Dinleme',yazma:'Yazma',video:'Video',dele:'DELE Dinleme'}[details.type]||'';
+    const label=part?part+'. Kısım'+(type?' · '+type:''):type||'Ders ödevi';
+    const status=Object.prototype.hasOwnProperty.call(states,item.status)?item.status:'missing';
+    if(!groups.has(lesson))groups.set(lesson,[]);
+    groups.get(lesson).push({label,status,order:part?Number(part):type?100:0});
+  }
+  const grid=document.getElementById('trackerOverviewGrid');
+  const fragment=document.createDocumentFragment();
+  let total=0,completed=0;
+  for(let i=0;i<16;i++){
+    const lesson=(i*2+1)+'+'+(i*2+2);
+    const tasks=(groups.get(lesson)||[]).sort((a,b)=>a.order-b.order);
+    total+=tasks.length;completed+=tasks.filter(task=>task.status==='completed').length;
+    const button=document.createElement('button');
+    button.type='button';button.className='tracker-overview-tile';button.dataset.overviewLesson=lesson;
+    button.disabled=!cards.has(lesson);
+    const title=document.createElement('span');title.className='tracker-overview-lesson';title.textContent=lesson+'. Ders';
+    const icons=document.createElement('span');icons.className='tracker-overview-icons';
+    for(const task of tasks){
+      const icon=document.createElement('span');icon.className='tracker-overview-icon '+task.status;icon.textContent=states[task.status].icon;
+      icon.title=task.label+' — '+states[task.status].label;icon.setAttribute('aria-hidden','true');icons.appendChild(icon);
+    }
+    if(!tasks.length){const icon=document.createElement('span');icon.className='tracker-overview-icon none';icon.textContent='–';icon.setAttribute('aria-hidden','true');icons.appendChild(icon);}
+    const description=lesson+'. Ders: '+(tasks.length?tasks.map(task=>task.label+' — '+states[task.status].label).join(', '):'Ödev görünmüyor');
+    button.title=description;button.setAttribute('aria-label',description+(button.disabled?'':'. Ders alanına git'));
+    button.append(title,icons);fragment.appendChild(button);
+  }
+  grid.replaceChildren(fragment);
+  document.getElementById('trackerOverviewCount').textContent=completed+'/'+total;
+}
+
+document.getElementById('trackerOverviewGrid').addEventListener('click',event=>{
+  const button=event.target.closest('[data-overview-lesson]');
+  if(!button||button.disabled||!document.getElementById('trackerResults').classList.contains('show'))return;
+  const allButton=document.querySelector('.tracker-filter[data-filter="all"]');
+  if(allButton&&!allButton.classList.contains('active'))filterTrackerTasks('all',allButton);
+  const card=Array.from(document.querySelectorAll('#trackerTaskList .tracker-lesson-card')).find(el=>el.dataset.lesson===button.dataset.overviewLesson);
+  if(!card)return;
+  card.setAttribute('tabindex','-1');card.focus({preventScroll:true});
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+});
+
+function renderTrackerTasks(filter){
+  const list=document.getElementById('trackerTaskList');
+  const level=trackerHomeworkLevel;
+  const preparations=trackerQuizletPreparations[level]||{};
+  const assignments=trackerDisplayAssignments(level);
   const lessonWeeks=new Map();
   for(const {details}of assignments)if(details?.week)lessonWeeks.set(details.lessonKey,details.week);
   const cards=new Map();
