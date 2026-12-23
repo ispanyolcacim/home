@@ -1046,6 +1046,15 @@ a.tracker-homework-link:hover{text-decoration:underline}
 .tracker-lessons-section .tracker-filters{margin-top:0;margin-bottom:18px}
 .tracker-resources-intro{margin-top:-6px;margin-bottom:20px;font-size:14px;line-height:1.6}
 .tracker-lesson-card{grid-template-columns:minmax(130px,.8fr) minmax(155px,.95fr) minmax(0,2.25fr);gap:18px;align-items:stretch;padding:21px;border-radius:25px}
+/* Extra classroom activities use a separate pastel rainbow treatment. */
+.tracker-task.tracker-extra-activity{background:linear-gradient(120deg,#fff0f4 0%,#fff4e5 22%,#fff9de 40%,#e8f8ea 57%,#e7f4ff 76%,#f2e7ff 100%) padding-box,linear-gradient(105deg,#ec86b1 0%,#f4b16b 22%,#ebd56f 40%,#83cda1 58%,#8bbcf1 77%,#b291e9 100%) border-box;border:2px solid transparent;border-top-width:5px;box-shadow:0 7px 22px #9075ad15}
+.tracker-extra-activity .tracker-lesson-week{color:#674785}
+.tracker-extra-activity .tracker-lesson-meta h4{color:#272333}
+.tracker-extra-activity .tracker-note-link{background:#ffffffc7;border:1px solid #cdbde5;color:#583b89}
+.tracker-extra-activity .tracker-note-link:hover{background:#fff;border-color:#b79bd8;box-shadow:0 5px 16px #8765b222}
+.tracker-extra-activity .tracker-lesson-homework{border-color:#a897c442}
+.tracker-extra-activity .tracker-no-assignment{color:#514260}
+
 .tracker-lesson-meta{padding:8px 0;min-width:0}
 .tracker-lesson-week{display:block;font-size:14px;font-weight:900;line-height:1.5;color:#65718b}
 .tracker-lesson-meta h4{font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.6px;margin:10px 0 0;color:#25304b}
@@ -2788,7 +2797,7 @@ function renderTrackerTasks(filter){
   const extraCards=filter==='all'?Object.entries(trackerExtraClassroomFiles[level]||{}).map(([key,extra])=>{
     const href='https://ispanyolcacim.github.io/'+(trackerHomeworkRepos[level]||level.toLowerCase()+'-tareas')+'/'+extra.file;
     return `<article class="tracker-task tracker-lesson-card tracker-extra-activity" aria-label="${escapeHtmlAttr(level+' '+extra.title)}">
-      <header class="tracker-lesson-meta"><span class="tracker-lesson-week">💜 Ekstra · ${escapeHtml(level)}</span><h4>${escapeHtml(extra.title)}</h4></header>
+      <header class="tracker-lesson-meta"><span class="tracker-lesson-week">🌈 Ekstra · ${escapeHtml(level)}</span><h4>${escapeHtml(extra.title)}</h4></header>
       <div class="tracker-lesson-notes"><a class="tracker-note-link" href="${escapeHtmlAttr(href)}" data-note-level="${escapeHtmlAttr(level)}" data-note-lesson="${escapeHtmlAttr(key)}"><span class="tracker-note-icon" aria-hidden="true">📖</span><strong>Ders içi etkinlik</strong><b>Etkinliği aç →</b></a></div>
       <section class="tracker-lesson-homework"><h5>Ek çalışma</h5><p class="tracker-no-assignment">Detaylı konu anlatımı ve 100 soru. Herhangi bir ders numarasına veya ödev puanına bağlı değildir.</p></section>
     </article>`;
