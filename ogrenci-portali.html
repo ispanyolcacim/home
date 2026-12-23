@@ -1343,14 +1343,15 @@ function setPortalResourceTab(tab){
 
 function openTrackerLessonNote(level,lessonKey,pushHistory=true){
   if(level!==trackerHomeworkLevel||!document.getElementById('trackerResults').classList.contains('show'))return;
-  const file=trackerClassroomFiles[level]?.[lessonKey];if(!file)return;
+  const extra=trackerExtraClassroomFiles[level]?.[lessonKey];
+  const file=extra?.file||trackerClassroomFiles[level]?.[lessonKey];if(!file)return;
   if(!document.getElementById('resource').classList.contains('active'))trackerReturnScroll=window.scrollY;
   const repo=trackerHomeworkRepos[level]||level.toLowerCase()+'-tareas';
-  portalResource={kind:'notes',level,lessonKey,lesson:lessonKey.replace('-','+'),tab:'notes'};
+  portalResource={kind:'notes',level,lessonKey,lesson:extra?'':lessonKey.replace('-','+'),extraTitle:extra?.title||'',tab:'notes'};
   for(const id of ['resourceTopics','resourceWeeks','resourceToolbox'])document.getElementById(id).hidden=true;
-  const noteButton=document.getElementById('resourceLessonNote');noteButton.hidden=false;noteButton.textContent=portalResource.lesson+'. Ders · Ders notun';
+  const noteButton=document.getElementById('resourceLessonNote');noteButton.hidden=false;noteButton.textContent=extra?extra.title:portalResource.lesson+'. Ders · Ders notun';
   document.getElementById('resourceLevelLabel').textContent=level+' · Ders içi etkinlik';
-  const frame=document.getElementById('resourceFrame');frame.title=level+' '+portalResource.lesson+'. Ders · Ders notun';
+  const frame=document.getElementById('resourceFrame');frame.title=level+' '+(extra?extra.title:portalResource.lesson+'. Ders · Ders notun');
   resourceReady=false;document.getElementById('resourceLoading').hidden=false;
   openScreen('resource');updateResourceBarHeight();
   frame.src='https://ispanyolcacim.github.io/'+repo+'/'+file;
@@ -1603,6 +1604,8 @@ const trackerHomeworkFiles = {
 };
 
 const trackerHomeworkRepos = {"A2.1":"a2.1-tareas-ida","A2.2":"tareas-a2.2","B1.1":"b11-las-tareas"};
+
+const trackerExtraClassroomFiles = {"A1.2":{"por-y-para":{"title":"POR Y PARA","file":"por-y-para-ders-ici-ispanyolcacim-a12.html"}}};
 
 const trackerClassroomFiles = {
   "A1.1": {
@@ -2782,7 +2785,15 @@ function renderTrackerTasks(filter){
     }
   }
   rendered.sort((a,b)=>(parseInt(a.lesson,10)||Number.MAX_SAFE_INTEGER)-(parseInt(b.lesson,10)||Number.MAX_SAFE_INTEGER));
-  list.innerHTML=rendered.map(card=>card.html).join('')||'<div class="tracker-empty">Bu bölümde gösterilecek ödev yok. 🌸</div>';
+  const extraCards=filter==='all'?Object.entries(trackerExtraClassroomFiles[level]||{}).map(([key,extra])=>{
+    const href='https://ispanyolcacim.github.io/'+(trackerHomeworkRepos[level]||level.toLowerCase()+'-tareas')+'/'+extra.file;
+    return `<article class="tracker-task tracker-lesson-card tracker-extra-activity" aria-label="${escapeHtmlAttr(level+' '+extra.title)}">
+      <header class="tracker-lesson-meta"><span class="tracker-lesson-week">💜 Ekstra · ${escapeHtml(level)}</span><h4>${escapeHtml(extra.title)}</h4></header>
+      <div class="tracker-lesson-notes"><a class="tracker-note-link" href="${escapeHtmlAttr(href)}" data-note-level="${escapeHtmlAttr(level)}" data-note-lesson="${escapeHtmlAttr(key)}"><span class="tracker-note-icon" aria-hidden="true">📖</span><strong>Ders içi etkinlik</strong><b>Etkinliği aç →</b></a></div>
+      <section class="tracker-lesson-homework"><h5>Ek çalışma</h5><p class="tracker-no-assignment">Detaylı konu anlatımı ve 100 soru. Herhangi bir ders numarasına veya ödev puanına bağlı değildir.</p></section>
+    </article>`;
+  }):[];
+  list.innerHTML=rendered.map(card=>card.html).concat(extraCards).join('')||'<div class="tracker-empty">Bu bölümde gösterilecek ödev yok. 🌸</div>';
 }
 
 function renderTrackerTaskRow(level,{item,file,buttonText,type},heading){
