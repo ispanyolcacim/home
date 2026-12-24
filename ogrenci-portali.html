@@ -1045,7 +1045,7 @@ a.tracker-homework-link:hover{text-decoration:underline}
 .tracker-lessons-section,.tracker-resources{margin-top:30px;padding-top:25px;border-top:1px solid #e8e0ec}
 .tracker-lessons-section .tracker-filters{margin-top:0;margin-bottom:18px}
 .tracker-resources-intro{margin-top:-6px;margin-bottom:20px;font-size:14px;line-height:1.6}
-.tracker-lesson-card{grid-template-columns:minmax(130px,.8fr) minmax(155px,.95fr) minmax(0,2.25fr);gap:18px;align-items:stretch;padding:21px;border-radius:25px}
+.tracker-lesson-card{grid-template-columns:minmax(165px,205px) minmax(0,1fr);gap:15px;align-items:start;min-height:190px;padding:16px;border-radius:22px}
 /* Weekly study files sit at the start of each week's lesson cards. */
 .tracker-weekly-file{padding:0;gap:0;border-radius:25px;background:linear-gradient(120deg,#55348a,#7546ad 75%,#654398) padding-box,linear-gradient(100deg,#ff9cbc,#ffd58d,#f1e89b,#98e0be,#a5cef9,#d2b4ff) border-box;border:3px solid transparent;box-shadow:0 6px 20px #6a499c23;overflow:hidden}
 .tracker-weekly-link{display:flex;align-items:center;gap:16px;min-width:0;min-height:104px;padding:18px 22px;color:#fff;text-decoration:none}
@@ -1067,36 +1067,46 @@ a.tracker-homework-link:hover{text-decoration:underline}
 .tracker-extra-activity .tracker-lesson-homework{border-color:#a897c442}
 .tracker-extra-activity .tracker-no-assignment{color:#514260}
 
-.tracker-lesson-meta{padding:8px 0;min-width:0}
-.tracker-lesson-week{display:block;font-size:14px;font-weight:900;line-height:1.5;color:#65718b}
-.tracker-lesson-meta h4{font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.6px;margin:10px 0 0;color:#25304b}
+/* Compact shared lesson layout: note under the lesson heading, resources in equal-width tiles. */
+.tracker-lesson-left{display:flex;flex-direction:column;gap:10px;min-width:0;align-self:start}
+.tracker-lesson-meta{padding:1px 0 0;min-width:0}
+.tracker-lesson-week{display:block;font-size:13px;font-weight:900;line-height:1.4;color:#65718b}
+.tracker-lesson-meta h4{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.5px;margin:5px 0 0;color:#25304b;overflow-wrap:anywhere}
 .tracker-lesson-notes{min-width:0}
-.tracker-note-link,.tracker-note-unavailable{height:100%;min-height:150px;border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:20px;text-decoration:none;background:linear-gradient(145deg,#f5f0fc,#eae0f8);color:#49315e;border:1px solid #dfd0ed;box-sizing:border-box;overflow-wrap:anywhere}
+.tracker-note-link,.tracker-note-unavailable{min-height:87px;border-radius:13px;display:grid;grid-template-columns:24px minmax(0,1fr);align-content:center;align-items:center;gap:3px 8px;padding:10px 11px;text-decoration:none;background:linear-gradient(145deg,#f5f0fc,#eae0f8);color:#49315e;border:1px solid #dfd0ed;box-sizing:border-box;overflow-wrap:anywhere}
 .tracker-note-link:hover{background:linear-gradient(145deg,#ede1fa,#e0cff3)}
 .tracker-note-link:focus-visible{outline:3px solid #7250a1;outline-offset:4px}
-.tracker-note-icon{font-size:26px;line-height:1}
-.tracker-note-link strong,.tracker-note-unavailable strong{font-size:19px;line-height:1.3;font-weight:1000}
-.tracker-note-link>span:not(.tracker-note-icon),.tracker-note-unavailable>span:not(.tracker-note-icon){font-size:12px;font-weight:700;line-height:1.6}
-.tracker-note-link b{font-size:12px;margin-top:5px}
+.tracker-note-icon{grid-column:1;grid-row:1/3;font-size:22px;line-height:1;align-self:center}
+.tracker-note-link strong,.tracker-note-unavailable strong{grid-column:2;font-size:15px;line-height:1.25;font-weight:1000}
+.tracker-note-link>span:not(.tracker-note-icon),.tracker-note-unavailable>span:not(.tracker-note-icon){grid-column:2;font-size:11px;font-weight:700;line-height:1.4}
+.tracker-note-link b{grid-column:2;font-size:11px;line-height:1.4;margin-top:1px}
 .tracker-note-unavailable{background:#f7f6f3;border:1px dashed #e0ddd6;color:#737787;box-shadow:none}
-.tracker-lesson-homework{min-width:0;padding-left:18px;border-left:1px solid #eee7ed;display:flex;flex-direction:column;gap:12px}
-.tracker-lesson-homework h5{font-size:12px;line-height:1.5;margin:0 0 1px;text-transform:uppercase;letter-spacing:.7px;color:#737b8c;font-weight:1000}
-.tracker-assignment{display:grid;gap:8px;min-width:0}
-.tracker-assignment+.tracker-assignment{border-top:1px solid #ece9ef;padding-top:13px}
-.tracker-assignment-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.tracker-assignment .tracker-status{width:auto;min-width:94px;grid-column:auto;grid-row:auto;white-space:nowrap;padding:6px 10px}
+.tracker-lesson-homework{min-width:0;padding-left:15px;border-left:1px solid #eee7ed;display:flex;flex-direction:column;gap:8px}
+.tracker-lesson-homework h5{font-size:12px;line-height:1.4;margin:1px 0 0;text-transform:uppercase;letter-spacing:.6px;color:#737b8c;font-weight:1000}
+.tracker-work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:8px;align-items:stretch;min-width:0}
+.tracker-assignment{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;min-height:112px;border:1px solid #e7e2ec;background:#fcfbfe;border-radius:13px;padding:10px;box-sizing:border-box;overflow-wrap:anywhere}
+.tracker-assignment-head{display:flex;align-items:flex-start;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.tracker-assignment .tracker-task-part{font-size:13px;line-height:1.35;min-width:0}
+.tracker-assignment .tracker-status{width:auto;min-width:0;max-width:100%;grid-column:auto;grid-row:auto;white-space:normal;font-size:11px;line-height:1.25;padding:5px 8px}
 .tracker-status.pending{background:#fff4d5;color:#8a661b}
-.tracker-assignment .tracker-task-value{margin:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.tracker-assignment .tracker-task-result{font-size:15px}
-.tracker-lesson-homework .tracker-homework-link{grid-column:auto;grid-row:auto;width:100%;font-size:13px;min-height:42px;box-sizing:border-box;justify-content:space-between;padding:9px 14px}
-.tracker-lesson-homework .tracker-quizlet-strip{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:13px;padding:12px}
-.tracker-lesson-homework .tracker-quizlet-strip small{font-size:11px;line-height:1.55}
-.tracker-lesson-homework .tracker-quizlet-strip a{font-size:12px;min-height:36px}
+.tracker-assignment .tracker-task-value{margin:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.tracker-assignment .tracker-task-result{font-size:14px}
+.tracker-assignment .tracker-homework-note{margin:0;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.tracker-lesson-homework .tracker-homework-link{grid-column:auto;grid-row:auto;width:100%;min-width:0;font-size:12px;min-height:36px;box-sizing:border-box;justify-content:space-between;padding:7px 9px;border-radius:11px;text-align:left;line-height:1.35;overflow-wrap:anywhere}
+.tracker-lesson-homework .tracker-homework-link>span:first-child{min-width:0}
+.tracker-lesson-homework .tracker-homework-arrow{flex-shrink:0;padding-inline-start:6px}
+.tracker-assignment .tracker-homework-link:not(.tracker-reading-link){margin-top:auto}
+.tracker-lesson-homework .tracker-quizlet-strip{grid-column:auto;grid-row:auto;justify-self:stretch;width:100%;min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;font-size:13px;line-height:1.35;padding:10px;border-radius:13px;box-sizing:border-box}
+.tracker-lesson-homework .tracker-quizlet-strip>div{min-width:0}
+.tracker-lesson-homework .tracker-quizlet-strip small{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.tracker-lesson-homework .tracker-quizlet-strip a{margin-top:auto;font-size:11px;min-height:34px;max-width:100%;padding:5px 8px;white-space:normal;text-align:left}
+.tracker-lesson-homework .tracker-chat-notice{padding:10px 12px;font-size:13px;line-height:1.5}
+.tracker-work-grid>.tracker-no-assignment{grid-column:1/-1}
 .tracker-no-assignment{margin:0;color:#828796;font-size:13px;line-height:1.6}
 .resource-bar{top:var(--portal-breadcrumb-height,58px)}
 .resource-frame{height:calc(100dvh - var(--portal-breadcrumb-height,58px) - var(--resource-bar-height,80px))}
-@media(max-width:950px){.tracker-lesson-card{grid-template-columns:minmax(160px,1fr) minmax(0,2fr)}.tracker-lesson-meta{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 0 5px}.tracker-lesson-meta h4{margin:0;font-size:26px}}
-@media(max-width:620px){.tracker-lesson-card{grid-template-columns:minmax(0,1fr);padding:17px;gap:16px}.tracker-lesson-meta{display:block}.tracker-lesson-meta h4{margin-top:6px}.tracker-lesson-homework{padding:16px 0 0;border-left:0;border-top:1px solid #eee7ed}.tracker-note-link,.tracker-note-unavailable{min-height:120px;padding:17px}.tracker-section-heading{gap:10px}.tracker-section-heading h3,.tracker-resources .tracker-section-heading h3{font-size:23px}.tracker-section-number{width:36px;height:36px;flex-basis:36px;border-radius:12px;font-size:18px}}
+@media(max-width:950px){.tracker-lesson-card{grid-template-columns:minmax(145px,170px) minmax(0,1fr);gap:12px;padding:14px}.tracker-lesson-homework{padding-left:12px}.tracker-work-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr))}}
+@media(max-width:680px){.tracker-lesson-card{grid-template-columns:minmax(0,1fr);min-height:0;padding:14px;gap:12px}.tracker-lesson-left{gap:8px}.tracker-lesson-meta h4{margin-top:4px}.tracker-note-link,.tracker-note-unavailable{min-height:66px;max-width:100%;padding:8px 10px}.tracker-lesson-homework{padding:10px 0 0;border-left:0;border-top:1px solid #eee7ed}.tracker-work-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:7px}.tracker-section-heading{gap:10px}.tracker-section-heading h3,.tracker-resources .tracker-section-heading h3{font-size:23px}.tracker-section-number{width:36px;height:36px;flex-basis:36px;border-radius:12px;font-size:18px}}
 </style>
 </head>
 
@@ -2656,7 +2666,7 @@ function renderQuizletStrip(sets){
     </div>`).join('');
 }
 
-function renderTrackerLessonCard(level,lesson,week,rows,extras='',fallbackTitle=''){
+function renderTrackerLessonCard(level,lesson,week,rows,extras='',fallbackTitle='',notice=''){
   const lessonKey=String(lesson||'').replace('+','-').replace(/\b0(\d)/g,'$1');
   const noteFile=trackerClassroomFiles[level]?.[lessonKey];
   const repo=trackerHomeworkRepos[level]||level.toLowerCase()+'-tareas';
@@ -2670,9 +2680,15 @@ function renderTrackerLessonCard(level,lesson,week,rows,extras='',fallbackTitle=
   const weekLabel=week?`${week}. Hafta ${level}`:level;
   const lessonLabel=lesson?`${lesson}. Ders`:fallbackTitle||'Diğer çalışmalar';
   return `<article class="tracker-task tracker-lesson-card" data-lesson="${escapeHtmlAttr(lesson)}" aria-label="${escapeHtmlAttr(level+' '+lessonLabel)}">
-    <header class="tracker-lesson-meta"><span class="tracker-lesson-week">📌 ${escapeHtml(weekLabel)}</span><h4>${escapeHtml(lessonLabel)}</h4></header>
-    <div class="tracker-lesson-notes">${note}</div>
-    <section class="tracker-lesson-homework" aria-label="Ödevlerin ve sonuçların"><h5>Ödevlerin ve sonuçların</h5>${rows||'<p class="tracker-no-assignment">Bu ders için henüz ödev görünmüyor.</p>'}${extras}</section>
+    <div class="tracker-lesson-left">
+      <header class="tracker-lesson-meta"><span class="tracker-lesson-week">📌 ${escapeHtml(weekLabel)}</span><h4>${escapeHtml(lessonLabel)}</h4></header>
+      <div class="tracker-lesson-notes">${note}</div>
+    </div>
+    <section class="tracker-lesson-homework" aria-label="Ödevlerin ve sonuçların">
+      <h5>Ödevlerin ve sonuçların</h5>${notice}
+      ${rows?'':'<p class="tracker-no-assignment">Bu ders için henüz ödev görünmüyor.</p>'}
+      ${rows||extras?`<div class="tracker-work-grid">${rows}${extras}</div>`:''}
+    </section>
   </article>`;
 }
 
@@ -2789,7 +2805,7 @@ function renderTrackerTasks(filter){
     if(sets)shown.add(lesson);
     const notice=level==='A1.2'&&lesson==='5+6'
       ? '<div class="tracker-chat-notice" role="note">💬 <strong>Artık “-yor” zamanını öğrendiğimize göre</strong>, gün içerisinde ne yaptığınızı gösteren fotoğraflarla 📸 birlikte bunları anlatan İspanyolca cümleler yazarak WhatsApp üzerinden minik minik İspanyolca sohbet etmeye başlayabiliriz! 🇪🇸😊</div>':'';
-    rendered.push({lesson,html:renderTrackerLessonCard(level,lesson,week,notice+rows,quizlet,title)});
+    rendered.push({lesson,html:renderTrackerLessonCard(level,lesson,week,rows,quizlet,title,notice)});
   }
   if(filter==='all'){
     // Keep B1.1 orientation visible even when no first-lesson result is returned by Sheets.
@@ -2821,8 +2837,10 @@ function renderTrackerTasks(filter){
   const extraCards=filter==='all'?Object.entries(trackerExtraClassroomFiles[level]||{}).map(([key,extra])=>{
     const href='https://ispanyolcacim.github.io/'+(trackerHomeworkRepos[level]||level.toLowerCase()+'-tareas')+'/'+extra.file;
     return `<article class="tracker-task tracker-lesson-card tracker-extra-activity" aria-label="${escapeHtmlAttr(level+' '+extra.title)}">
-      <header class="tracker-lesson-meta"><span class="tracker-lesson-week">🌈 Ekstra · ${escapeHtml(level)}</span><h4>${escapeHtml(extra.title)}</h4></header>
-      <div class="tracker-lesson-notes"><a class="tracker-note-link" href="${escapeHtmlAttr(href)}" data-note-level="${escapeHtmlAttr(level)}" data-note-lesson="${escapeHtmlAttr(key)}"><span class="tracker-note-icon" aria-hidden="true">📖</span><strong>Ders içi etkinlik</strong><b>Etkinliği aç →</b></a></div>
+      <div class="tracker-lesson-left">
+        <header class="tracker-lesson-meta"><span class="tracker-lesson-week">🌈 Ekstra · ${escapeHtml(level)}</span><h4>${escapeHtml(extra.title)}</h4></header>
+        <div class="tracker-lesson-notes"><a class="tracker-note-link" href="${escapeHtmlAttr(href)}" data-note-level="${escapeHtmlAttr(level)}" data-note-lesson="${escapeHtmlAttr(key)}"><span class="tracker-note-icon" aria-hidden="true">📖</span><strong>Ders içi etkinlik</strong><b>Etkinliği aç →</b></a></div>
+      </div>
       <section class="tracker-lesson-homework"><h5>Ek çalışma</h5><p class="tracker-no-assignment">Detaylı konu anlatımı ve 100 soru. Herhangi bir ders numarasına veya ödev puanına bağlı değildir.</p></section>
     </article>`;
   }):[];
