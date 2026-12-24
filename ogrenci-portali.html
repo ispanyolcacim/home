@@ -1042,10 +1042,21 @@ a.tracker-homework-link:hover{text-decoration:underline}
 .tracker-section-heading{display:flex;align-items:center;gap:13px;margin:0 0 17px}
 .tracker-section-heading h3,.tracker-resources .tracker-section-heading h3{margin:0;font-size:clamp(24px,3vw,31px);line-height:1.25;font-weight:1000;letter-spacing:-.7px;color:#29324e}
 .tracker-section-number{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:14px;background:#e9e0f6;color:#6e469b;font-size:20px;font-weight:1000}
-.tracker-lessons-section{margin-top:38px;padding-top:28px;border-top:1px solid #e8e0ec}
+.tracker-lessons-section,.tracker-resources{margin-top:30px;padding-top:25px;border-top:1px solid #e8e0ec}
 .tracker-lessons-section .tracker-filters{margin-top:0;margin-bottom:18px}
 .tracker-resources-intro{margin-top:-6px;margin-bottom:20px;font-size:14px;line-height:1.6}
 .tracker-lesson-card{grid-template-columns:minmax(130px,.8fr) minmax(155px,.95fr) minmax(0,2.25fr);gap:18px;align-items:stretch;padding:21px;border-radius:25px}
+/* Weekly study files sit at the start of each week's lesson cards. */
+.tracker-weekly-file{padding:0;border-radius:25px;background:linear-gradient(120deg,#55348a,#7546ad 75%,#654398) padding-box,linear-gradient(100deg,#ff9cbc,#ffd58d,#f1e89b,#98e0be,#a5cef9,#d2b4ff) border-box;border:3px solid transparent;box-shadow:0 6px 20px #6a499c23;overflow:hidden}
+.tracker-weekly-link{display:flex;align-items:center;gap:16px;min-width:0;min-height:104px;padding:18px 22px;color:#fff;text-decoration:none}
+.tracker-weekly-link[href]:hover{background:#ffffff14}
+.tracker-weekly-link[href]:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.tracker-weekly-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:16px;background:#ffffff22;font-size:29px}
+.tracker-weekly-meta{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.tracker-weekly-label{font-size:14px;font-weight:900;color:#f4eaff}
+.tracker-weekly-title{font-size:clamp(18px,2.5vw,25px);font-weight:1000;line-height:1.25;overflow-wrap:anywhere}
+.tracker-weekly-action{display:flex;align-items:center;justify-content:center;min-height:44px;flex-shrink:0;background:#fff;color:#50307b;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:900;white-space:nowrap}
+@media(max-width:620px){.tracker-weekly-file{border-radius:20px}.tracker-weekly-link{min-height:0;padding:14px;gap:10px;flex-wrap:wrap}.tracker-weekly-icon{flex-basis:42px;width:42px;height:42px;font-size:23px;border-radius:12px}.tracker-weekly-meta{flex-basis:calc(100% - 52px)}.tracker-weekly-action{margin-left:52px;min-height:40px}}
 /* Extra classroom activities use a separate pastel rainbow treatment. */
 .tracker-task.tracker-extra-activity{background:linear-gradient(120deg,#fff0f4 0%,#fff4e5 22%,#fff9de 40%,#e8f8ea 57%,#e7f4ff 76%,#f2e7ff 100%) padding-box,linear-gradient(105deg,#ec86b1 0%,#f4b16b 22%,#ebd56f 40%,#83cda1 58%,#8bbcf1 77%,#b291e9 100%) border-box;border:2px solid transparent;border-top-width:5px;box-shadow:0 7px 22px #9075ad15}
 .tracker-extra-activity .tracker-lesson-week{color:#674785}
@@ -1240,14 +1251,8 @@ a.tracker-homework-link:hover{text-decoration:underline}
         </div>
       </section>
 
-      <section id="trackerResources" class="tracker-resources" aria-labelledby="trackerResourcesTitle" hidden>
-        <div class="tracker-section-heading"><span class="tracker-section-number" aria-hidden="true">1</span><h3 id="trackerResourcesTitle">📚 Konu ve tekrar alanın + Haftalık Çalışma Dosyaların</h3></div>
-        <p class="tracker-resources-intro">Kendi seviyeni ve önceki seviyeleri tekrar et. Konulara ve haftalık çalışma dosyalarına ulaşmak için bir kutuya tıkla.</p>
-        <div id="trackerResourceGrid" class="tracker-resource-grid"></div>
-      </section>
-
       <section class="tracker-lessons-section" aria-labelledby="trackerLessonsTitle">
-      <div class="tracker-section-heading"><span class="tracker-section-number" aria-hidden="true">2</span><h3 id="trackerLessonsTitle">📚 Ders notların ve Ödevlerin</h3></div>
+      <div class="tracker-section-heading"><span class="tracker-section-number" aria-hidden="true">1</span><h3 id="trackerLessonsTitle">📚 Ders Notlarım ve Ödevlerim + Haftalık Çalışma Dosyalarım</h3></div>
       <div class="tracker-filters">
         <button class="tracker-filter active" data-filter="all" onclick="filterTrackerTasks('all',this)">Tümü</button>
         <button class="tracker-filter" data-filter="missing" onclick="filterTrackerTasks('missing',this)">❌ Eksikler</button>
@@ -1255,6 +1260,12 @@ a.tracker-homework-link:hover{text-decoration:underline}
       </div>
 
       <div id="trackerTaskList" class="tracker-list"></div>
+      </section>
+
+      <section id="trackerResources" class="tracker-resources" aria-labelledby="trackerResourcesTitle" hidden>
+        <div class="tracker-section-heading"><span class="tracker-section-number" aria-hidden="true">2</span><h3 id="trackerResourcesTitle">📚 Konu ve Tekrar Alanım</h3></div>
+        <p class="tracker-resources-intro">Kendi seviyeni ve önceki seviyeleri tekrar etmek için bir kutuya tıkla.</p>
+        <div id="trackerResourceGrid" class="tracker-resource-grid"></div>
       </section>
     </div>
   </div>
@@ -1278,6 +1289,7 @@ a.tracker-homework-link:hover{text-decoration:underline}
   </div>
 </section>
 
+<script src="seviye-menu.js?v=20261224-1"></script>
 <script>
 function openScreen(id){
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -1427,10 +1439,10 @@ function renderTrackerResources(level){
   const index = trackerResourceLevels.findIndex(item => item.level === level);
   if(index < 0){ clearTrackerResources(); return; }
   const cards = trackerResourceLevels.slice(0,index + 1).map(item => `
-    <a class="level-card ${item.className}" href="${item.href}" data-resource-level="${item.level}" aria-label="${item.level} ${item.label}, konular ve haftalık çalışma dosyaları için tıkla">
+    <a class="level-card ${item.className}" href="${item.href}" data-resource-level="${item.level}" aria-label="${item.level} ${item.label}, konular için tıkla">
       <span class="big">${item.level}</span>
       <span class="label">${item.label}</span>
-      <span class="desc">Konular · Haftalık çalışma dosyaları</span>
+      <span class="desc">Konu anlatımları · Tekrar</span>
       <span class="resource-card-action">İçin tıkla →</span>
     </a>`);
   cards.push(`
@@ -2727,6 +2739,16 @@ document.getElementById('trackerOverviewGrid').addEventListener('click',event=>{
   card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 });
 
+// Reuse the public PDF catalog from the level menu; weekly resources are not graded tasks.
+function renderTrackerWeeklyFile(level,week){
+  const url=window.ispanyolcacimWeeklyStudyFiles?.[level]?.[week-1];
+  const content=`<span class="tracker-weekly-icon" aria-hidden="true">📄</span><span class="tracker-weekly-meta"><span class="tracker-weekly-label">${week}. Hafta · ${escapeHtml(level)}</span><strong class="tracker-weekly-title">Haftalık Çalışma Dosyam</strong></span>`;
+  const label=escapeHtmlAttr(level+' '+week+'. Hafta Haftalık Çalışma Dosyası');
+  return `<article class="tracker-task tracker-weekly-file" data-week="${week}" aria-label="${label}">${url
+    ? `<a class="tracker-weekly-link" href="${escapeHtmlAttr(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label}, PDF dosyasını aç">${content}<span class="tracker-weekly-action">PDF’yi Aç ↗</span></a>`
+    : `<div class="tracker-weekly-link">${content}<span class="tracker-weekly-action">Henüz eklenmedi</span></div>`}</article>`;
+}
+
 function renderTrackerTasks(filter){
   const list=document.getElementById('trackerTaskList');
   const level=trackerHomeworkLevel;
@@ -2802,7 +2824,18 @@ function renderTrackerTasks(filter){
       <section class="tracker-lesson-homework"><h5>Ek çalışma</h5><p class="tracker-no-assignment">Detaylı konu anlatımı ve 100 soru. Herhangi bir ders numarasına veya ödev puanına bağlı değildir.</p></section>
     </article>`;
   }):[];
-  list.innerHTML=rendered.map(card=>card.html).concat(extraCards).join('')||'<div class="tracker-empty">Bu bölümde gösterilecek ödev yok. 🌸</div>';
+  let orderedCards=rendered.map(card=>card.html);
+  if(filter==='all'&&trackerResourceLevels.some(item=>item.level===level)){
+    const lessonWeek=card=>Math.ceil(parseInt(card.lesson,10)/4);
+    orderedCards=[];
+    for(let week=1;week<=8;week++){
+      orderedCards.push(renderTrackerWeeklyFile(level,week));
+      orderedCards.push(...rendered.filter(card=>lessonWeek(card)===week).map(card=>card.html));
+    }
+    // Keep unnumbered or out-of-range assignments and extra activities at the end.
+    orderedCards.push(...rendered.filter(card=>!(lessonWeek(card)>=1&&lessonWeek(card)<=8)).map(card=>card.html));
+  }
+  list.innerHTML=orderedCards.concat(extraCards).join('')||'<div class="tracker-empty">Bu bölümde gösterilecek ödev yok. 🌸</div>';
 }
 
 function renderTrackerTaskRow(level,{item,file,buttonText,type},heading){
