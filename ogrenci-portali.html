@@ -1056,8 +1056,8 @@ a.tracker-homework-link:hover{text-decoration:underline}
 .tracker-weekly-label{font-size:14px;font-weight:900;color:#f4eaff}
 .tracker-weekly-title{font-size:clamp(18px,2.5vw,25px);font-weight:1000;line-height:1.25;overflow-wrap:anywhere}
 .tracker-weekly-action{display:flex;align-items:center;justify-content:center;min-height:44px;flex-shrink:0;background:#fff;color:#50307b;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:900;white-space:nowrap}
-.tracker-weekly-description{margin:0;padding:13px 22px 15px;background:#f8f3ff;color:#493365;border-top:1px solid #d9c6ed;font-size:14px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
-@media(max-width:620px){.tracker-weekly-description{padding:12px 14px;font-size:13px}.tracker-weekly-file{border-radius:20px}.tracker-weekly-link{min-height:0;padding:14px;gap:10px;flex-wrap:wrap}.tracker-weekly-icon{flex-basis:42px;width:42px;height:42px;font-size:23px;border-radius:12px}.tracker-weekly-meta{flex-basis:calc(100% - 52px)}.tracker-weekly-action{margin-left:52px;min-height:40px}}
+.tracker-weekly-description{margin:0;padding:0 22px 20px;color:#fff;font-size:14px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:620px){.tracker-weekly-description{padding:0 14px 16px;font-size:13px}.tracker-weekly-file{border-radius:20px}.tracker-weekly-link{min-height:0;padding:14px;gap:10px;flex-wrap:wrap}.tracker-weekly-icon{flex-basis:42px;width:42px;height:42px;font-size:23px;border-radius:12px}.tracker-weekly-meta{flex-basis:calc(100% - 52px)}.tracker-weekly-action{margin-left:52px;min-height:40px}}
 /* Extra classroom activities use a separate pastel rainbow treatment. */
 .tracker-task.tracker-extra-activity{background:linear-gradient(120deg,#fff0f4 0%,#fff4e5 22%,#fff9de 40%,#e8f8ea 57%,#e7f4ff 76%,#f2e7ff 100%) padding-box,linear-gradient(105deg,#ec86b1 0%,#f4b16b 22%,#ebd56f 40%,#83cda1 58%,#8bbcf1 77%,#b291e9 100%) border-box;border:2px solid transparent;border-top-width:5px;box-shadow:0 7px 22px #9075ad15}
 .tracker-extra-activity .tracker-lesson-week{color:#674785}
@@ -2748,7 +2748,7 @@ function renderTrackerWeeklyFile(level,week){
   return `<article class="tracker-task tracker-weekly-file" data-week="${week}" aria-label="${label}">${url
     ? `<a class="tracker-weekly-link" href="${escapeHtmlAttr(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label}, PDF dosyasını aç">${content}<span class="tracker-weekly-action">PDF’yi Aç ↗</span></a>`
     : `<div class="tracker-weekly-link">${content}<span class="tracker-weekly-action">Henüz eklenmedi</span></div>`}
-    <p class="tracker-weekly-description">Haftalık çalışma dosyan, zorunlu bir ödev değildir ancak İspanyolca gelişimini desteklemek için bu dosyadaki çalışmaları gün gün tamamlamanı özellikle tavsiye ediyorum. Bu dosya ödev takibine ve puanlamaya dahil değildir.</p></article>`;
+    <p class="tracker-weekly-description">✨ Haftalık çalışma dosyan, zorunlu bir ödev değildir ancak İspanyolca gelişimini desteklemek için bu dosyadaki çalışmaları gün gün tamamlamanı özellikle tavsiye ediyorum. Bu dosya ödev takibine ve puanlamaya dahil değildir.</p></article>`;
 }
 
 function renderTrackerTasks(filter){
